@@ -306,10 +306,11 @@ class VEML6070:
 
         # adjust the raw value using the divisor, then loop through the Risk Level dict
         # to find which range the adjusted raw value is in.
+        # The bounds are inclusive; anything above the table is EXTREME.
         raw_adj = int(_raw / div)
+        risk = "EXTREME"
         for levels, val in _VEML6070_RISK_LEVEL.items():
-            tmp_range = range(val[0], val[1])
-            if raw_adj in tmp_range:
+            if val[0] <= raw_adj <= val[1]:
                 risk = levels
                 break
 
